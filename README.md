@@ -14,6 +14,8 @@ to refresh the single-file copy.
 
 ```
 index.html                    the whole website
+netlify.toml                  Netlify settings (build command, publish folder, caching)
+netlify-build.sh              assembles dist/ so the page and its images deploy together
 assets/logo-ms.png            the supplied MS logo, framed for web use (320px, transparent)
 assets/favicon.ico            browser tab icon, derived from the same logo
 assets/favicon-32.png         32px PNG icon
@@ -72,6 +74,60 @@ Sampled from the logo and set as CSS variables at the top of the `<style>` block
 Rule of thumb kept throughout: **navy labels on bright `#01B3FD`**, **white labels on
 `#006EAD`**. Bright-blue buttons also carry a deeper-blue rim, because the bright fill on
 its own is only 2.4:1 against white and would be hard to perceive as a control.
+
+## Putting it on Netlify
+
+Images only break on a host when `index.html` goes up without the `assets/` folder beside
+it. Either route below keeps them together.
+
+### Route 1 — drag and drop
+
+1. Unzip `misty-website.zip`. You get `index.html` and an `assets` folder.
+2. Go to <https://app.netlify.com/drop>.
+3. Drag **the folder containing both** onto the page — not `index.html` on its own.
+   (You can also drag the `.zip` itself; Netlify unpacks it. `index.html` must sit at the
+   top level of the zip, which it does.)
+4. Netlify gives you a `something.netlify.app` address. Open it and check the pictures.
+
+Drag-and-drop deploys do not run a build, so the social-share image stays a relative path.
+Once you know your address, open `index.html` and change this one line:
+
+```html
+<meta property="og:image" content="assets/social-share.jpg">
+<!-- becomes -->
+<meta property="og:image" content="https://your-site.netlify.app/assets/social-share.jpg">
+```
+
+That only affects the preview picture when the link is pasted into WhatsApp, Facebook or
+LinkedIn. Everything on the page itself works either way.
+
+### Route 2 — connect this repository (recommended)
+
+1. In Netlify: **Add new site → Import an existing project → GitHub →** pick
+   `misty-san/misty-web`.
+2. Netlify reads `netlify.toml` and fills the settings in itself: build command
+   `bash netlify-build.sh`, publish directory `dist`. Leave them as they are.
+3. Deploy.
+
+`netlify-build.sh` copies `index.html` and `assets/` into `dist/`, so the two can never be
+separated, and it rewrites the social-share image to your real address and adds a canonical
+link automatically. The README, the zip and the single-file copy are not copied into `dist`,
+so they are not published. After that, every push to the branch redeploys the site.
+
+### If a picture still does not show
+
+- **Open the broken image in a new tab** (right-click → open image). A 404 means the file
+  did not upload — check that `assets/` went up with the page.
+- **Check capitalisation.** Netlify's servers are case-sensitive even though Windows is not:
+  `Logo-MS.png` and `logo-ms.png` are different files there. Every name in this project is
+  lower case — keep it that way when you add screenshots.
+- **Hard-refresh** (Ctrl+F5, or Cmd+Shift+R) — the old page may be cached.
+- **Never use a path starting with `C:\` or `file://`.** Image paths must stay relative,
+  like `assets/your-file.png`.
+
+`misty-website-single-file.html` can also be deployed as-is (rename it `index.html`), and
+its images are guaranteed because they live inside the file — but the separate-assets
+version loads faster for visitors, so prefer route 1 or 2.
 
 ## Editing the content — no code needed
 
