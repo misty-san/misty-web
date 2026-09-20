@@ -206,26 +206,33 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 16px); }
 .tool--lead{ background:var(--brand); border-color:var(--brand); color:var(--navy); }
 .tool--lead i{ background:var(--navy); }
 
-/* hero workflow illustration */
-.scene{ position:relative; z-index:1; width:100%; }
-.scene__card{ position:relative; background:#fff; border:1px solid var(--line); border-radius:var(--radius-lg);
-  box-shadow:var(--shadow-lg); padding:clamp(16px,2vw,22px); }
-.scene__head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 12px; margin-bottom:16px; }
-.scene__title{ font-size:.95rem; font-weight:800; color:var(--navy); margin:0; }
-.scene__tag{ font-size:.68rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
-  color:var(--navy); background:var(--brand); padding:5px 10px; border-radius:999px; white-space:nowrap; }
-.steps-flow{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
-.steps-flow li{ position:relative; display:grid; grid-template-columns:auto minmax(0,1fr); gap:14px;
-  align-items:start; padding:12px 0; margin:0; }
-.steps-flow li:not(:last-child)::before{ content:""; position:absolute; left:19px; top:46px; bottom:-4px;
-  width:3px; border-radius:3px; background:linear-gradient(180deg,var(--brand),rgba(1,179,253,.25)); }
-.steps-flow .dot{ position:relative; z-index:2; width:40px; height:40px; border-radius:13px; flex:none;
-  display:grid; place-items:center; background:var(--brand); color:var(--navy);
-  box-shadow:0 4px 12px rgba(1,179,253,.35); }
-.steps-flow .dot--end{ background:var(--navy); color:#fff; box-shadow:0 4px 12px rgba(6,43,73,.28); }
-.steps-flow b{ display:block; font-size:.98rem; color:var(--navy); line-height:1.3; }
-.steps-flow span{ display:block; font-size:.85rem; color:var(--slate); line-height:1.4; margin-top:2px; }
-.scene__foot{ margin:14px 0 0; font-size:.78rem; color:var(--slate); }
+/* hero workflow illustration — floating panels on a drawn connection */
+.scene{ position:relative; z-index:1; width:100%; max-width:560px; aspect-ratio:484/478; margin-inline:auto; }
+.scene__art{ position:absolute; inset:0; width:100%; height:100%; }
+.node{ position:absolute; display:flex; align-items:flex-start; gap:10px; width:min(46%,218px);
+  background:rgba(255,255,255,.97); border:1px solid #E1F4FF; border-radius:16px; padding:11px 13px;
+  box-shadow:0 16px 34px rgba(6,43,73,.13), 0 2px 6px rgba(6,43,73,.05); }
+.node__ico{ width:30px; height:30px; border-radius:9px; flex:none; display:grid; place-items:center;
+  background:var(--brand); color:#fff; box-shadow:0 4px 10px rgba(1,179,253,.4); }
+.node__ico--end{ background:var(--navy); box-shadow:0 4px 10px rgba(6,43,73,.3); }
+.node b{ display:block; font-size:.82rem; font-weight:700; color:var(--navy); line-height:1.25; }
+.node span{ display:block; font-size:.715rem; color:var(--slate); line-height:1.32; margin-top:2px; }
+.node--1{ left:1%;  top:8%;  }
+.node--2{ right:0;  top:30%; }
+.node--3{ left:5%;  top:52%; }
+.node--4{ right:2%; top:74%; }
+.scene__cap{ position:absolute; left:4%; bottom:2%; margin:0; font-size:.72rem; color:var(--slate);
+  background:rgba(255,255,255,.9); border:1px solid var(--line); padding:5px 11px; border-radius:999px; }
+/* on phones the floating layout has no room, so the same panels stack in order */
+@media (max-width:620px){
+  .scene{ aspect-ratio:auto; display:grid; gap:10px; padding-left:6px; }
+  .scene::before{ content:""; position:absolute; left:33px; top:38px; bottom:58px; width:2px; border-radius:2px;
+    background:repeating-linear-gradient(180deg, var(--brand) 0 7px, transparent 7px 15px); }
+  .scene__art{ display:none; }
+  .node{ position:static; width:100%; padding:11px 13px; }
+  .node__ico{ position:relative; z-index:2; }
+  .scene__cap{ position:static; justify-self:start; margin-top:2px; }
+}
 @media (max-width:920px){
   .hero__in{ grid-template-columns:1fr; }
   .hero__copy{ order:1; max-width:none; }
@@ -297,58 +304,19 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 16px); }
   color:var(--slate); padding-top:2px; }
 .project__kv span{ color:var(--slate); }
 .project .btn{ margin-top:auto; align-self:flex-start; }
-.more{ margin-top:26px; border:1px solid var(--line); border-radius:var(--radius-lg); background:var(--ice); overflow:hidden; }
-.more__btn{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px;
-  padding:20px 22px; min-height:56px; background:none; border:0; font-family:inherit; font-size:1.02rem;
-  font-weight:700; color:var(--navy); cursor:pointer; text-align:left; }
-.more__btn:hover{ color:var(--act); }
-.more__ico{ width:30px; height:30px; border-radius:50%; background:#fff; border:1px solid var(--line-ctl);
-  display:grid; place-items:center; color:var(--act); flex:none; transition:transform var(--dur) var(--ease); }
-.more__btn[aria-expanded="true"] .more__ico{ transform:rotate(45deg); }
-.more__panel{ padding:0 22px 22px; }
-.more__list{ list-style:none; margin:0; padding:0; display:grid; gap:12px; }
-.more__list li{ margin:0; background:#fff; border:1px solid var(--line); border-radius:var(--radius);
-  padding:16px 18px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center; }
-@media (max-width:620px){ .more__list li{ grid-template-columns:1fr; } .more__list .btn{ width:100%; } }
-.more__list b{ display:block; font-size:1rem; margin-bottom:3px; }
-.more__list span{ display:block; font-size:.9rem; color:var(--slate); }
-
-/* distinct project previews (illustrative until real screenshots are supplied) */
-.pv{ position:relative; aspect-ratio:16/10; overflow:hidden; background:linear-gradient(160deg,#FFFFFF,#E7F6FF); }
-.pv__bar{ position:absolute; left:0; right:0; top:0; height:26px; background:#fff; border-bottom:1px solid var(--line); }
-.pv__bar::before{ content:""; position:absolute; left:11px; top:9px; width:8px; height:8px; border-radius:50%;
-  background:var(--brand); box-shadow:13px 0 0 rgba(1,179,253,.5), 26px 0 0 rgba(6,43,73,.16); }
-.pv__note{ position:absolute; left:10px; right:10px; bottom:10px; margin:0; font-size:.7rem; font-weight:700;
-  color:var(--navy); background:rgba(255,255,255,.94); border:1px solid var(--line); padding:4px 9px;
-  border-radius:999px; text-align:center; }
-/* A — chain of workflow steps */
-.pv-chain{ position:absolute; left:9%; right:9%; top:34%; display:flex; align-items:center; justify-content:space-between; }
-.pv-chain::before{ content:""; position:absolute; left:6%; right:6%; top:50%; height:3px; border-radius:3px;
-  background:repeating-linear-gradient(90deg,var(--brand) 0 10px, transparent 10px 18px); }
-.pv-chain i{ position:relative; width:clamp(26px,11%,40px); aspect-ratio:1; border-radius:11px; background:#fff;
-  border:2px solid var(--brand); box-shadow:0 4px 10px rgba(6,43,73,.1); }
-.pv-chain i::after{ content:""; position:absolute; inset:26%; border-radius:4px; background:var(--brand); }
-.pv-chain i:last-child{ border-color:var(--navy); }
-.pv-chain i:last-child::after{ background:var(--navy); }
-/* B — records table */
-.pv-table{ position:absolute; left:8%; right:8%; top:34%; display:grid; gap:7px; }
-.pv-table span{ height:12px; border-radius:4px; background:#fff; border:1px solid var(--line); position:relative; }
-.pv-table span::before{ content:""; position:absolute; left:6px; top:3px; width:26%; height:6px; border-radius:3px; background:var(--brand); }
-.pv-table span::after{ content:""; position:absolute; left:38%; top:3px; width:34%; height:6px; border-radius:3px; background:rgba(6,43,73,.16); }
-.pv-table span:nth-child(2)::before{ width:18%; }
-.pv-table span:nth-child(3)::before{ width:32%; background:var(--navy); }
-.pv-table span:nth-child(4)::before{ width:22%; }
-.pv-head{ position:absolute; left:8%; right:8%; top:24%; height:9px; border-radius:4px; background:var(--navy); opacity:.75; }
-/* C — pipeline columns */
-.pv-cols{ position:absolute; left:8%; right:8%; top:30%; bottom:22%; display:grid;
-  grid-template-columns:repeat(3,1fr); gap:8px; }
-.pv-cols div{ background:#fff; border:1px solid var(--line); border-radius:8px; padding:6px; display:grid;
-  align-content:start; gap:5px; }
-.pv-cols em{ display:block; height:6px; border-radius:3px; background:var(--brand); }
-.pv-cols em:nth-child(2){ background:rgba(6,43,73,.2); width:80%; }
-.pv-cols em:nth-child(3){ background:rgba(6,43,73,.12); width:60%; }
-.pv-cols div:nth-child(2) em{ background:var(--navy); }
-.pv-cols div:nth-child(3) em{ background:var(--brand-soft); }
+/* project screenshots — contained so no workflow label is ever cropped */
+.shot{ position:relative; aspect-ratio:2.1/1; background:var(--ice); display:block; }
+.shot img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center;
+  padding:6px; background:var(--ice); }
+.zoom{ position:absolute; right:10px; bottom:10px; z-index:3; display:inline-flex; align-items:center; gap:7px;
+  min-height:42px; padding:9px 14px; border-radius:999px; background:rgba(255,255,255,.96);
+  border:1px solid var(--line-ctl); font-family:inherit; font-weight:700; font-size:.8rem; color:var(--navy);
+  cursor:pointer; box-shadow:var(--shadow-sm); }
+.zoom:hover{ border-color:var(--act); color:var(--act); }
+.shot__note{ margin:0; padding:9px 14px 0; font-size:.76rem; color:var(--slate); }
+.case__shot{ margin:0 0 18px; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--ice); }
+.case__shot img{ width:100%; height:auto; display:block; }
+.case__shot figcaption{ padding:9px 13px; font-size:.78rem; color:var(--slate); background:#fff; border-top:1px solid var(--line); }
 
 /* ======================================================================
    BRAND STATEMENT (slim band, not a full section)
@@ -640,32 +608,58 @@ body.editing .imgedit{ display:flex !important; }
       </div>
     </div>
 
-    <div class="scene">
-      <div class="scene__card">
-        <div class="scene__head">
-          <p class="scene__title" data-edit="scene.title">New enquiry, handled automatically</p>
-          <span class="scene__tag" data-edit="scene.tag">Example workflow</span>
-        </div>
-        <ol class="steps-flow">
-          <li>
-            <span class="dot" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="9" rx="1.6" stroke="currentColor" stroke-width="1.7"/><path d="M2.4 4.4L8 8.6l5.6-4.2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
-            <span><b data-edit="scene.s1">Enquiry received</b><span data-edit="scene.s1s">Website form or shared inbox</span></span>
-          </li>
-          <li>
-            <span class="dot" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5.4" r="2.6" stroke="currentColor" stroke-width="1.7"/><path d="M3 13c.6-2.3 2.5-3.4 5-3.4s4.4 1.1 5 3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-            <span><b data-edit="scene.s2">Contact added to the CRM</b><span data-edit="scene.s2s">Duplicates checked, fields mapped</span></span>
-          </li>
-          <li>
-            <span class="dot" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.7"/><path d="M8 4.6V8l2.4 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-            <span><b data-edit="scene.s3">Follow-up triggered</b><span data-edit="scene.s3s">Sent on the schedule you approve</span></span>
-          </li>
-          <li>
-            <span class="dot dot--end" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a4 4 0 00-4 4V9l-1.2 2.2h10.4L12 9V6.5a4 4 0 00-4-4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.6 12.6a1.6 1.6 0 002.8 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-            <span><b data-edit="scene.s4">Team notified</b><span data-edit="scene.s4s">Owner assigned, task created</span></span>
-          </li>
-        </ol>
-        <p class="scene__foot" data-edit="scene.foot">An illustration of a typical build, not live customer activity.</p>
+    <div class="scene" role="img" aria-label="Illustration of an automation: an enquiry is received, the contact is added to the CRM, a follow-up is triggered and the team is notified.">
+      <svg class="scene__art" viewBox="0 0 484 478" fill="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="ribbonA" x1="470" y1="470" x2="250" y2="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#01B3FD" stop-opacity=".42"/>
+            <stop offset=".55" stop-color="#7FD9FF" stop-opacity=".26"/>
+            <stop offset="1" stop-color="#DFF4FF" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="ribbonB" x1="484" y1="430" x2="300" y2="60" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#01B3FD" stop-opacity=".30"/>
+            <stop offset="1" stop-color="#01B3FD" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="dashG" x1="90" y1="80" x2="400" y2="420" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#01B3FD"/><stop offset="1" stop-color="#006EAD"/>
+          </linearGradient>
+        </defs>
+
+        <!-- soft blue ribbon sweeping behind the panels -->
+        <path d="M252 -40C228 100 268 228 352 322c52 58 96 116 140 190" stroke="url(#ribbonA)" stroke-width="54"/>
+        <path d="M318 -30C296 96 332 220 404 306c38 46 68 88 96 136" stroke="url(#ribbonB)" stroke-width="18"/>
+        <path d="M228 128c-10 78 30 148 112 218" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity=".5"/>
+
+        <!-- the connection, routed through the gaps between the panels -->
+        <path d="M123 102C158 128 198 150 281 175" stroke="url(#dashG)" stroke-width="2.6"
+              stroke-linecap="round" stroke-dasharray="7 9"/>
+        <path d="M302 212C284 242 252 256 227 269" stroke="url(#dashG)" stroke-width="2.6"
+              stroke-linecap="round" stroke-dasharray="7 9"/>
+        <path d="M95 314C90 348 152 372 259 382" stroke="url(#dashG)" stroke-width="2.6"
+              stroke-linecap="round" stroke-dasharray="7 9"/>
+        <circle cx="206" cy="157" r="4.5" fill="#01B3FD"/>
+        <circle cx="206" cy="157" r="9.5" fill="#01B3FD" opacity=".2"/>
+        <circle cx="140" cy="352" r="4.5" fill="#006EAD"/>
+        <circle cx="140" cy="352" r="9.5" fill="#006EAD" opacity=".16"/>
+      </svg>
+
+      <div class="node node--1">
+        <span class="node__ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="9" rx="1.6" stroke="currentColor" stroke-width="1.7"/><path d="M2.4 4.4L8 8.6l5.6-4.2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+        <span><b data-edit="scene.s1">Enquiry received</b><span data-edit="scene.s1s">Form or inbox trigger</span></span>
       </div>
+      <div class="node node--2">
+        <span class="node__ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5.4" r="2.6" stroke="currentColor" stroke-width="1.7"/><path d="M3 13c.6-2.3 2.5-3.4 5-3.4s4.4 1.1 5 3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <span><b data-edit="scene.s2">CRM updated</b><span data-edit="scene.s2s">Record created, fields mapped</span></span>
+      </div>
+      <div class="node node--3">
+        <span class="node__ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.7"/><path d="M8 4.6V8l2.4 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <span><b data-edit="scene.s3">Follow-up queued</b><span data-edit="scene.s3s">Scheduled at the agreed step</span></span>
+      </div>
+      <div class="node node--4">
+        <span class="node__ico node__ico--end" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2.5a4 4 0 00-4 4V9l-1.2 2.2h10.4L12 9V6.5a4 4 0 00-4-4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.6 12.6a1.6 1.6 0 002.8 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <span><b data-edit="scene.s4">Team notified</b><span data-edit="scene.s4s">Owner assigned, task created</span></span>
+      </div>
+      <p class="scene__cap" data-edit="scene.cap">Workflow illustration — not live customer activity</p>
     </div>
   </div>
 </section>
@@ -685,7 +679,7 @@ body.editing .imgedit{ display:flex !important; }
     </div>
     <div class="proof__item">
       <span class="proof__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M2.5 11.5l4-4 2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <span><b data-edit="proof.3t">See a build step by step</b><span data-edit="proof.3s"><a href="#projects">Open the enquiry-to-CRM example</a> to see the trigger, the checks, and what the team receives.</span></span>
+      <span><b data-edit="proof.3t">Real scenarios, not mock-ups</b><span data-edit="proof.3s"><a href="#projects">Open a build</a> to see the trigger, the routing and what each step writes back.</span></span>
     </div>
   </div>
 </section>
@@ -781,32 +775,32 @@ body.editing .imgedit{ display:flex !important; }
     <div class="sect-head reveal">
       <p class="eyebrow" data-edit="projects.eyebrow">Projects</p>
       <h2 id="projects-h" data-edit="projects.h2">Three builds, explained end to end.</h2>
-      <p class="lede" data-edit="projects.lede">Each one shows the business problem, the tools, what the automation actually does, and what you receive at handover. Previews are illustrations of the build — approved screenshots replace them as clients agree to share.</p>
+      <p class="lede" data-edit="projects.lede">Each one shows the business problem, the tools, what the automation actually does, and what you receive at handover. The previews are screenshots of the scenarios themselves in Make.com.</p>
     </div>
 
     <div class="projects">
       <article class="project reveal">
         <div class="project__media">
-          <span class="project__label" data-edit="proj.1.label">Example build</span>
+          <span class="project__label" data-edit="proj.1.label">Make.com scenario</span>
           <div class="imgedit">
             <button type="button" class="js-upload" data-target="proj-1">Replace image</button>
             <button type="button" class="js-clearimg" data-target="proj-1">Reset</button>
           </div>
-          <div data-img="proj-1" data-img-label="Enquiry to CRM workflow preview">
-            <div class="pv" aria-hidden="true">
-              <span class="pv__bar"></span>
-              <span class="pv-chain"><i></i><i></i><i></i><i></i></span>
-              <p class="pv__note" data-edit="proj.1.note">Illustration of the scenario — screenshot to follow</p>
-            </div>
+          <div class="shot" data-img="proj-1" data-img-label="Make.com scenario: Gmail watches for new emails, a pattern match extracts the phone number, the Make AI Toolkit pulls details from the text, and a router sends either an SMS through Quo or a reply through Gmail.">
+            <img src="assets/work-autoresponder.png" alt="Make.com scenario: Gmail watch emails, extract phone number, Make AI Toolkit, router, then Quo SMS or Gmail reply." width="1297" height="552" loading="lazy" decoding="async">
           </div>
+          <button class="zoom js-zoom" type="button" data-for="proj-1">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5M7 5v4M5 7h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            View full size
+          </button>
         </div>
         <div class="project__body">
-          <h3 data-edit="proj.1.title">Enquiry to CRM, with follow-up</h3>
-          <p data-edit="proj.1.problem">Enquiries arrived through a form and a shared inbox, and each one was copied into the CRM by hand before anyone could reply.</p>
+          <h3 data-edit="proj.1.title">Email enquiries answered by SMS or email</h3>
+          <p data-edit="proj.1.problem">Enquiry emails had to be read by a person, who pulled out the phone number and decided how to reply.</p>
           <ul class="project__kv">
-            <li><b>Tools</b><span data-edit="proj.1.tools">Make.com · GoHighLevel · Google Sheets</span></li>
-            <li><b>Does</b><span data-edit="proj.1.does">Creates the contact, assigns an owner, queues the approved follow-up, notifies the team</span></li>
-            <li><b>You get</b><span data-edit="proj.1.get">The live scenario, the field map, and a walkthrough of how it runs</span></li>
+            <li><b>Tools</b><span data-edit="proj.1.tools">Make.com · Gmail · Make AI Toolkit · Quo</span></li>
+            <li><b>Does</b><span data-edit="proj.1.does">Watches the inbox, matches the phone number in the text, pulls the details out with the AI toolkit, then routes to an SMS or an email reply</span></li>
+            <li><b>You get</b><span data-edit="proj.1.get">The live scenario, the routing rules, and the message templates</span></li>
           </ul>
           <button class="btn btn--bright btn--sm js-case" type="button" data-case="case-1">See how it works</button>
         </div>
@@ -814,27 +808,26 @@ body.editing .imgedit{ display:flex !important; }
 
       <article class="project reveal">
         <div class="project__media">
-          <span class="project__label" data-edit="proj.2.label">Example build</span>
+          <span class="project__label" data-edit="proj.2.label">Make.com scenario</span>
           <div class="imgedit">
             <button type="button" class="js-upload" data-target="proj-2">Replace image</button>
             <button type="button" class="js-clearimg" data-target="proj-2">Reset</button>
           </div>
-          <div data-img="proj-2" data-img-label="Airtable onboarding base preview">
-            <div class="pv" aria-hidden="true">
-              <span class="pv__bar"></span>
-              <span class="pv-head"></span>
-              <span class="pv-table"><span></span><span></span><span></span><span></span></span>
-              <p class="pv__note" data-edit="proj.2.note">Illustration of the base — screenshot to follow</p>
-            </div>
+          <div class="shot" data-img="proj-2" data-img-label="Make.com scenario: Tally watches for new form responses, Airtable creates a record, Google Drive creates a folder, and Airtable updates the record.">
+            <img src="assets/work-intake.png" alt="Make.com scenario: Tally watch new responses, Airtable create a record, Google Drive create a folder, Airtable update a record." width="1211" height="424" loading="lazy" decoding="async">
           </div>
+          <button class="zoom js-zoom" type="button" data-for="proj-2">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5M7 5v4M5 7h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            View full size
+          </button>
         </div>
         <div class="project__body">
-          <h3 data-edit="proj.2.title">Client onboarding in Airtable</h3>
-          <p data-edit="proj.2.problem">Onboarding lived in a spreadsheet and a chat thread, so nobody could say what a new client still needed.</p>
+          <h3 data-edit="proj.2.title">Form responses that open their own client folder</h3>
+          <p data-edit="proj.2.problem">Every new form response meant creating a record by hand, then a Drive folder, then going back to link the two.</p>
           <ul class="project__kv">
-            <li><b>Tools</b><span data-edit="proj.2.tools">Airtable · Make.com</span></li>
-            <li><b>Does</b><span data-edit="proj.2.does">Turns a form submission into a client record plus the standard task set, and shows each person only their steps</span></li>
-            <li><b>You get</b><span data-edit="proj.2.get">The base, the intake form, the views per role, and written instructions for adding a client</span></li>
+            <li><b>Tools</b><span data-edit="proj.2.tools">Make.com · Tally · Airtable · Google Drive</span></li>
+            <li><b>Does</b><span data-edit="proj.2.does">Watches Tally for a new response, creates the Airtable record, creates that client's Drive folder, then writes the folder back onto the record</span></li>
+            <li><b>You get</b><span data-edit="proj.2.get">The scenario, the Airtable field mapping, and the folder naming convention</span></li>
           </ul>
           <button class="btn btn--bright btn--sm js-case" type="button" data-case="case-2">See how it works</button>
         </div>
@@ -842,122 +835,84 @@ body.editing .imgedit{ display:flex !important; }
 
       <article class="project reveal">
         <div class="project__media">
-          <span class="project__label" data-edit="proj.3.label">Example build</span>
+          <span class="project__label" data-edit="proj.3.label">Successful run</span>
           <div class="imgedit">
             <button type="button" class="js-upload" data-target="proj-3">Replace image</button>
             <button type="button" class="js-clearimg" data-target="proj-3">Reset</button>
           </div>
-          <div data-img="proj-3" data-img-label="Workflow repair and alerting preview">
-            <div class="pv" aria-hidden="true">
-              <span class="pv__bar"></span>
-              <span class="pv-cols"><div><em></em><em></em><em></em></div><div><em></em><em></em></div><div><em></em><em></em><em></em></div></span>
-              <p class="pv__note" data-edit="proj.3.note">Illustration of the repair — screenshot to follow</p>
-            </div>
+          <div class="shot" data-img="proj-3" data-img-label="Make.com scenario: Airtable watches records, Google Drive copies the template file, and Google Sheets cells are updated. The run panel shows the output, with identifiers blurred.">
+            <img src="assets/work-reports.png" alt="Make.com scenario: Airtable watch records, Google Drive copy a file, then update cells B1 to B4 in Google Sheets, with the run output panel showing the sheet was created." width="1228" height="572" loading="lazy" decoding="async">
           </div>
+          <button class="zoom js-zoom" type="button" data-for="proj-3">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5M7 5v4M5 7h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            View full size
+          </button>
         </div>
         <div class="project__body">
-          <h3 data-edit="proj.3.title">Repairing a workflow that failed silently</h3>
-          <p data-edit="proj.3.problem">An existing automation stopped writing records and nobody noticed for weeks, because nothing reported the failure.</p>
+          <h3 data-edit="proj.3.title">Client report sheets built from a template</h3>
+          <p data-edit="proj.3.problem">Each client report started as a manual copy of a spreadsheet template, renamed, filed and filled in by hand.</p>
           <ul class="project__kv">
-            <li><b>Tools</b><span data-edit="proj.3.tools">Make.com · n8n</span></li>
-            <li><b>Does</b><span data-edit="proj.3.does">Validates data before writing, retries temporary errors, and sends an alert with the run details when a step cannot recover</span></li>
-            <li><b>You get</b><span data-edit="proj.3.get">The repaired scenario, the error routes, and a summary of what was failing and why</span></li>
+            <li><b>Tools</b><span data-edit="proj.3.tools">Make.com · Airtable · Google Drive · Google Sheets</span></li>
+            <li><b>Does</b><span data-edit="proj.3.does">Watches Airtable for a new record, copies the template into the client's folder, writes their details into the sheet cells, and reports the status back</span></li>
+            <li><b>You get</b><span data-edit="proj.3.get">The scenario, the template cell mapping, and a run log showing the status for each record</span></li>
           </ul>
           <button class="btn btn--bright btn--sm js-case" type="button" data-case="case-3">See how it works</button>
         </div>
       </article>
     </div>
 
-    <div class="more reveal">
-      <h3 style="margin:0">
-        <button class="more__btn" type="button" id="more-btn" aria-expanded="false" aria-controls="more-panel">
-          <span data-edit="more.label">View all projects — three more builds</span>
-          <span class="more__ico" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-        </button>
-      </h3>
-      <div class="more__panel" id="more-panel" hidden>
-        <ul class="more__list">
-          <li>
-            <span><b data-edit="more.1t">Multi-app data synchronisation</b><span data-edit="more.1s">Agreed fields stay aligned across three tools, with unmatched records flagged for a person instead of failing silently. Make.com, Zapier.</span></span>
-            <button class="btn btn--ghost btn--sm js-case" type="button" data-case="case-4">Details</button>
-          </li>
-          <li>
-            <span><b data-edit="more.2t">Appointment reminders and pipeline updates</b><span data-edit="more.2s">Reminders go out on the agreed schedule and the pipeline stage updates when an appointment is booked, moved or completed. GoHighLevel, Make.com.</span></span>
-            <button class="btn btn--ghost btn--sm js-case" type="button" data-case="case-5">Details</button>
-          </li>
-          <li>
-            <span><b data-edit="more.3t">Quote request intake and routing</b><span data-edit="more.3s">Every request gets a record, an owner by region, a due date and a link posted to the team channel. Zapier, Airtable.</span></span>
-            <button class="btn btn--ghost btn--sm js-case" type="button" data-case="case-6">Details</button>
-          </li>
-        </ul>
-        <p style="margin:16px 0 0;font-size:.9rem" data-edit="more.note">Working on something similar? <a href="#contact">Tell me about your workflow</a> and I'll say honestly whether it is a fit.</p>
-      </div>
-    </div>
+    <p class="fineprint reveal" data-edit="projects.note">These are my own builds, shown with client identifiers, document links and email addresses blurred. More are added as clients agree to share their screens — if you'd like to see something closer to your own process, <a href="#contact">ask me about it</a>.</p>
   </div>
 </section>
 
 <!-- Project detail content (moved into the dialog when opened) -->
 <div hidden id="case-store">
   <div id="case-1" class="case">
-    <h3 data-edit="case.1.title">Enquiry to CRM, with follow-up</h3>
+    <h3 data-edit="case.1.title">Email enquiries answered by SMS or email</h3>
+    <figure class="case__shot">
+      <img src="assets/work-autoresponder.png" alt="The Make.com scenario: Gmail watch emails, extract phone number, Make AI Toolkit, router, then Quo SMS or Gmail reply." width="1297" height="552" loading="lazy" decoding="async">
+      <figcaption data-edit="case.1.cap">My own Make.com build. Scenario name and module numbering as they appear in Make.</figcaption>
+    </figure>
     <ul class="case__kv">
-      <li><b>Problem</b><span data-edit="case.1.problem">Enquiries came from a website form and a shared inbox. Each was copied into the CRM by hand, and follow-up depended on whoever noticed it first.</span></li>
-      <li><b>My role</b><span data-edit="case.1.role">Mapped the process with the team, agreed the fields and the owner rules, built the scenario, tested normal and failure cases, and wrote the handover notes.</span></li>
-      <li><b>The build</b><span data-edit="case.1.solution">A Make.com scenario watches both sources, checks for an existing contact, creates or updates the CRM record with mapped fields, assigns an owner by service type, queues the agreed follow-up, and posts a notification to the team channel.</span></li>
-      <li><b>Deliverables</b><span data-edit="case.1.outcome">The live scenario, the field mapping document, the error route, and a recorded walkthrough of how to change it later. No time-saving figures are quoted because none were measured.</span></li>
+      <li><b>Problem</b><span data-edit="case.1.problem">Enquiries arrived by email and each one had to be read by a person, who pulled the phone number out of the message and decided whether to text back or reply by email.</span></li>
+      <li><b>My role</b><span data-edit="case.1.role">Built the scenario end to end in Make.com: the inbox trigger, the pattern match, the AI extraction step, the router conditions and both reply paths, then tested it against real message formats.</span></li>
+      <li><b>The build</b><span data-edit="case.1.solution">Gmail watches for new emails. A pattern match pulls out any phone number, and the Make AI Toolkit extracts the remaining details from the message text. A router then takes one of two paths: if a phone number was found, Quo sends an SMS; otherwise Gmail sends an email reply.</span></li>
+      <li><b>Deliverables</b><span data-edit="case.1.outcome">The live scenario, the router conditions in writing, and the message templates for both paths. No time-saving figures are quoted because none were measured.</span></li>
     </ul>
-    <h4 data-edit="case.1.seq-h">Sequence</h4>
-    <ol data-edit="case.1.seq"><li>Form or inbox message received</li><li>Contact checked for duplicates</li><li>CRM record created or updated</li><li>Owner assigned by service type</li><li>Follow-up queued</li><li>Team notified</li></ol>
+    <h4 data-edit="case.1.seq-h">The modules, in order</h4>
+    <ol data-edit="case.1.seq"><li>Gmail — watch emails</li><li>Extract Phone Number — match pattern</li><li>Make AI Toolkit — extract information from text</li><li>Router — phone number found, or email address only</li><li>Quo — send a text message (SMS)</li><li>Gmail — send an email</li></ol>
   </div>
 
   <div id="case-2" class="case">
-    <h3 data-edit="case.2.title">Client onboarding in Airtable</h3>
+    <h3 data-edit="case.2.title">Form responses that open their own client folder</h3>
+    <figure class="case__shot">
+      <img src="assets/work-intake.png" alt="The Make.com scenario: Tally watch new responses, Airtable create a record, Google Drive create a folder, Airtable update a record." width="1211" height="424" loading="lazy" decoding="async">
+      <figcaption data-edit="case.2.cap">My own Make.com build, shown after a successful run of each module.</figcaption>
+    </figure>
     <ul class="case__kv">
-      <li><b>Problem</b><span data-edit="case.2.problem">Onboarding steps were tracked in a spreadsheet and a chat thread, so the current status of each new client was unclear.</span></li>
-      <li><b>My role</b><span data-edit="case.2.role">Designed the base structure, built the intake form and automations, tested with sample records, and documented how to add a client.</span></li>
-      <li><b>The build</b><span data-edit="case.2.solution">Linked client, task and document tables; a public intake form; a view for each role; and automations that create the standard task set and notify the owner when a client is added.</span></li>
-      <li><b>Deliverables</b><span data-edit="case.2.outcome">The base with its views and forms, the automation set, and written instructions for onboarding a client without touching the automation.</span></li>
+      <li><b>Problem</b><span data-edit="case.2.problem">Every new form response meant three manual steps: create the record, create a folder for that client's documents, then go back and link the folder to the record. It was easy to do two and forget the third.</span></li>
+      <li><b>My role</b><span data-edit="case.2.role">Agreed the intake fields and the folder naming, built the scenario, and tested it with sample submissions before it touched the live base.</span></li>
+      <li><b>The build</b><span data-edit="case.2.solution">Tally watches for a new response. Airtable creates the record from the mapped form fields. Google Drive creates the client's folder. Airtable then updates the same record so the folder is linked from the moment it exists.</span></li>
+      <li><b>Deliverables</b><span data-edit="case.2.outcome">The scenario, the Airtable field mapping, and the folder naming convention written down so the team can follow it manually if they ever need to.</span></li>
     </ul>
+    <h4 data-edit="case.2.seq-h">The modules, in order</h4>
+    <ol data-edit="case.2.seq"><li>Tally — watch new responses</li><li>Airtable — create a record</li><li>Google Drive — create a folder</li><li>Airtable — update a record with the folder</li></ol>
   </div>
 
   <div id="case-3" class="case">
-    <h3 data-edit="case.3.title">Repairing a workflow that failed silently</h3>
+    <h3 data-edit="case.3.title">Client report sheets built from a template</h3>
+    <figure class="case__shot">
+      <img src="assets/work-reports.png" alt="The Make.com scenario: Airtable watch records, Google Drive copy a file, then update cells B1 to B4 in Google Sheets, with the run panel showing the output." width="1228" height="572" loading="lazy" decoding="async">
+      <figcaption data-edit="case.3.cap">My own Make.com build, showing a successful test run. Record IDs, document links and the email address are blurred.</figcaption>
+    </figure>
     <ul class="case__kv">
-      <li><b>Problem</b><span data-edit="case.3.problem">An existing automation stopped writing records. Because nothing reported the failure, the gap was only found when a client asked about a missing file.</span></li>
-      <li><b>My role</b><span data-edit="case.3.role">Audited the existing scenarios, reproduced the failures, simplified the structure, and added error routes and alerts.</span></li>
-      <li><b>The build</b><span data-edit="case.3.solution">Rebuilt the fragile steps, added validation before the write, retries for temporary errors, and an alert carrying the run details when a step cannot recover.</span></li>
-      <li><b>Deliverables</b><span data-edit="case.3.outcome">The repaired scenario, a written summary of each failure and its cause, and the alerting route so the next problem is visible the same day.</span></li>
+      <li><b>Problem</b><span data-edit="case.3.problem">Each client report began as a manual copy of a spreadsheet template: copy the file, rename it, move it into the right folder, and type the client's details into the header cells.</span></li>
+      <li><b>My role</b><span data-edit="case.3.role">Mapped which record field belongs in which cell, built the scenario, and ran it against test records until the output was correct every time.</span></li>
+      <li><b>The build</b><span data-edit="case.3.solution">Airtable watches for records ready for a report. Google Drive copies the template file into the client's folder. Each header cell is then written in turn — client name, address and the rest — and the sheet link and status are written back to the record.</span></li>
+      <li><b>Deliverables</b><span data-edit="case.3.outcome">The scenario, the cell-by-cell template mapping, and a run log showing the status for each record. The run in the screenshot completed with the sheet created and the status written back.</span></li>
     </ul>
-  </div>
-
-  <div id="case-4" class="case">
-    <h3 data-edit="case.4.title">Multi-app data synchronisation</h3>
-    <ul class="case__kv">
-      <li><b>Problem</b><span data-edit="case.4.problem">Customer details were entered separately in three tools and the versions drifted apart within days.</span></li>
-      <li><b>My role</b><span data-edit="case.4.role">Agreed which system holds the source of truth for each field, built the sync, and tested conflicting updates.</span></li>
-      <li><b>The build</b><span data-edit="case.4.solution">Scheduled and event-based scenarios keep the agreed fields aligned in one direction per field, with a change log and an alert when a record cannot be matched.</span></li>
-      <li><b>Deliverables</b><span data-edit="case.4.outcome">The sync scenarios, the field-ownership table, and the exception report for records that need a person.</span></li>
-    </ul>
-  </div>
-
-  <div id="case-5" class="case">
-    <h3 data-edit="case.5.title">Appointment reminders and pipeline updates</h3>
-    <ul class="case__kv">
-      <li><b>Problem</b><span data-edit="case.5.problem">Reminders were sent by hand and pipeline stages were updated a day or two after the appointment.</span></li>
-      <li><b>My role</b><span data-edit="case.5.role">Agreed the reminder timing and the stage rules, built the automation, and tested reschedules and cancellations.</span></li>
-      <li><b>The build</b><span data-edit="case.5.solution">GoHighLevel handles the booking and reminder sequence, and a connected scenario updates the pipeline stage and the owner's task when an appointment is booked, rescheduled or completed.</span></li>
-      <li><b>Deliverables</b><span data-edit="case.5.outcome">The reminder sequence, the stage rules in writing, and the connected scenario.</span></li>
-    </ul>
-  </div>
-
-  <div id="case-6" class="case">
-    <h3 data-edit="case.6.title">Quote request intake and routing</h3>
-    <ul class="case__kv">
-      <li><b>Problem</b><span data-edit="case.6.problem">Quote requests arrived in a shared inbox with no record of who had picked them up.</span></li>
-      <li><b>My role</b><span data-edit="case.6.role">Defined the intake fields, built the routing rules, and tested the edge cases we agreed to cover.</span></li>
-      <li><b>The build</b><span data-edit="case.6.solution">A Zapier workflow writes each request into Airtable, assigns an owner by region, sets a due date, and posts the request in the team channel with a link to the record.</span></li>
-      <li><b>Deliverables</b><span data-edit="case.6.outcome">The intake workflow, the Airtable table and views, and the routing rules in writing.</span></li>
-    </ul>
+    <h4 data-edit="case.3.seq-h">The modules, in order</h4>
+    <ol data-edit="case.3.seq"><li>Airtable — watch records</li><li>Google Drive — copy the template file</li><li>Google Sheets — update cell B1</li><li>Google Sheets — update cells B2, B3 and B4</li><li>Status and sheet link written back to the record</li></ol>
   </div>
 </div>
 
@@ -1300,6 +1255,17 @@ body.editing .imgedit{ display:flex !important; }
   </div>
 </footer>
 
+<!-- Full-size screenshot viewer -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-cap" hidden>
+  <div class="lightbox__inner">
+    <button class="lightbox__close" type="button" id="lightbox-close">
+      Close <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="lightbox__media" id="lightbox-media" style="padding:10px"></div>
+    <p class="lightbox__cap" id="lightbox-cap"></p>
+  </div>
+</div>
+
 <!-- Project detail dialog -->
 <div class="lightbox" id="casebox" role="dialog" aria-modal="true" aria-labelledby="casebox-h" hidden>
   <div class="lightbox__inner">
@@ -1424,7 +1390,6 @@ body.editing .imgedit{ display:flex !important; }
     });
   }
   $$(".faq__q").forEach(wireDisclosure);
-  wireDisclosure($("#more-btn"));
 
   /* ------------------------------------------------- modal helper (focus) */
   var lastFocus = null;
@@ -1470,6 +1435,30 @@ body.editing .imgedit{ display:flex !important; }
   cb.addEventListener("click", function(e){ if (e.target === cb) closeCase(); });
   cb.addEventListener("keydown", function(e){ if (e.key === "Escape"){ e.preventDefault(); closeCase(); } else trap(cb, e); });
   $("#casebox-cta").addEventListener("click", closeCase);
+
+  /* ------------------------------------------------- full-size screenshots */
+  var lb = $("#lightbox"), lbMedia = $("#lightbox-media"), lbCap = $("#lightbox-cap");
+  $$(".js-zoom").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var slot = document.querySelector('[data-img="' + btn.getAttribute("data-for") + '"]');
+      if (!slot) return;
+      var img = slot.querySelector("img");
+      lbMedia.innerHTML = "";
+      if (img){
+        var c = document.createElement("img");
+        c.src = img.src; c.alt = img.alt || "";
+        c.style.width = "100%"; c.style.height = "auto";
+        lbMedia.appendChild(c);
+      }
+      lbCap.textContent = slot.getAttribute("data-img-label") || "";
+      openModal(lb);
+    });
+  });
+  $("#lightbox-close").addEventListener("click", function(){ closeModal(lb); });
+  lb.addEventListener("click", function(e){ if (e.target === lb) closeModal(lb); });
+  lb.addEventListener("keydown", function(e){
+    if (e.key === "Escape"){ e.preventDefault(); closeModal(lb); } else trap(lb, e);
+  });
 
   /* -------------------------------------------------- package / service CTA */
   var fInterest = $("#f-interest"), fPricing = $("#f-pricing"), fService = $("#f-service"), fAuto = $("#f-auto");

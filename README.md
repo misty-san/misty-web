@@ -12,6 +12,9 @@ assets/favicon-32.png         32px PNG icon
 assets/icon-192.png           192px PNG icon (Android / PWA)
 assets/apple-touch-icon.png   180px iOS home-screen icon
 assets/social-share.jpg       1200×630 preview when the link is shared
+assets/work-autoresponder.png Make.com scenario screenshot (Gmail → AI → router → SMS/email)
+assets/work-intake.png        Make.com scenario screenshot (Tally → Airtable → Drive)
+assets/work-reports.png       Make.com scenario screenshot (Airtable → Drive → Sheets, redacted)
 ```
 
 ## Platform and hosting
@@ -76,18 +79,20 @@ Edits from step 4 live in your browser only. Step 5 is what makes them permanent
 
 ## Adding or changing a project
 
-Featured projects are the three `<article class="project">` blocks inside
-`<div class="projects">`. The extra ones live in `.more__list` behind the "View all
-projects" toggle. Each entry's **See how it works** button carries `data-case="case-N"`,
-which must match a `<div id="case-N" class="case">` inside `<div hidden id="case-store">`.
+The three projects are `<article class="project">` blocks inside `<div class="projects">`.
+Each **See how it works** button carries `data-case="case-N"`, which must match a
+`<div id="case-N" class="case">` inside `<div hidden id="case-store">`.
 
-To move a project from the list into the featured three, copy an `article.project` block,
-change the `data-case`, `data-img` and `data-target` values to the same new id, and write
-the title, problem, tools, what it does and what the client receives.
+To add a fourth, copy an `article.project` block, give it a new `data-case`, `data-img`
+and `data-target` id, add the matching case block, and write the title, problem, tools,
+what it does and what the client receives.
 
-Previews are CSS illustrations labelled "Example build" and "screenshot to follow". Replace
-them with real screenshots as clients agree to share, and remove customer names, credentials
-and account identifiers first.
+**Screenshots.** The three previews are real Make.com screenshots. Before publishing any
+new one, blur record IDs, base and table IDs, document URLs, email addresses and client
+names — the Airtable run panel in `work-reports.png` shows how much of that a single
+screenshot can leak. Add them with the owner toolbar's **Replace image**, or drop a file
+into `assets/` and point the `<img src>` at it. Keep the `alt` text describing the modules
+in order, and keep the "View full size" button so the detail is readable.
 
 ## Pricing
 
@@ -149,8 +154,9 @@ host with real visitors; a local file cannot predict field results.
 
 ## Still needed
 
-- [ ] **Real project screenshots.** Every preview is a labelled illustration. Remove private
-      customer data before publishing any screenshot, and only publish work you may show.
+- [ ] **Permission to show the client work.** The three screenshots are your own builds, and
+      identifiers are blurred, but one scenario name still reads "HomeCOO". Confirm you may
+      show that name, or blur it too.
 - [ ] **A photo of you**, or a short video of you explaining a workflow, for the About
       section. None was supplied, so About uses a text-led layout with the small MS mark —
       no stand-in person has been generated.
