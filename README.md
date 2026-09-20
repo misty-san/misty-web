@@ -125,9 +125,29 @@ so they are not published. After that, every push to the branch redeploys the si
 - **Never use a path starting with `C:\` or `file://`.** Image paths must stay relative,
   like `assets/your-file.png`.
 
-`misty-website-single-file.html` can also be deployed as-is (rename it `index.html`), and
-its images are guaranteed because they live inside the file — but the separate-assets
-version loads faster for visitors, so prefer route 1 or 2.
+### Route 3 — just the single file
+
+Perfectly valid, and the simplest thing that can possibly work:
+
+1. Rename `misty-website-single-file.html` to **`index.html`**.
+2. Put it in an empty folder and drag that folder onto <https://app.netlify.com/drop>.
+
+Every image is inside the file, so nothing can go missing. Tested: served on its own over
+HTTP, all seven images render, no 404s, and the project dialogs, full-size viewer and
+`?edit=1` editing all work.
+
+Two things you give up:
+
+- **The link-preview thumbnail.** Social networks need a real image URL, which a file cannot
+  provide from inside itself. If you want the picture to appear when the link is pasted into
+  WhatsApp, Facebook or LinkedIn, upload `assets/social-share.jpg` beside the page (so two
+  files instead of one) and point the tag at it:
+  `<meta property="og:image" content="https://your-site.netlify.app/assets/social-share.jpg">`.
+- **A little speed.** The page is 400KB in one download instead of a small page plus images
+  that the browser caches separately and loads as they scroll into view. On a normal
+  connection that is a fraction of a second; on a slow phone connection it is noticeable.
+
+Nothing else differs: same design, same content, same editing.
 
 ## Editing the content — no code needed
 

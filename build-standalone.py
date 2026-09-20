@@ -29,6 +29,9 @@ def data_uri(rel):
 html = SRC.read_text(encoding="utf-8")
 # a preloaded data URI is pointless, and the structured-data image wants a real path
 html = re.sub(r'\n<link rel="preload"[^>]*>', "", html)
+# home-screen icons are not embedded, so drop the tags rather than leave dead links
+html = re.sub(r'\n<link rel="apple-touch-icon"[^>]*>', "", html)
+html = re.sub(r'\n<link rel="icon"[^>]*sizes="192x192"[^>]*>', "", html)
 seen, inlined = {}, 0
 for rel in sorted(set(re.findall(r'(?:src|href)="(assets/[^"]+)"', html))):
     if rel.endswith(("social-share.jpg", "apple-touch-icon.png", "icon-192.png")):
