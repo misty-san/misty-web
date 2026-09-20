@@ -1,144 +1,166 @@
 # Misty S. — automation portfolio website
 
-A complete, responsive, one-page portfolio site. Everything is in **`index.html`** —
-markup, styles, and scripts — so you can open it directly in a browser or upload it to
-any host without a build step.
+A single-page, responsive marketing site. Everything is in **`index.html`** — markup,
+styles and scripts — plus an `assets/` folder for the logo, icons and sharing image.
+No build step, no framework, no dependencies to install.
 
 ```
-index.html                 the whole website
-assets/social-share.png    the image shown when the link is shared
+index.html                    the whole website
+assets/logo-ms.png            the supplied MS logo, framed for web use (320px, transparent)
+assets/favicon.ico            browser tab icon, derived from the same logo
+assets/favicon-32.png         32px PNG icon
+assets/icon-192.png           192px PNG icon (Android / PWA)
+assets/apple-touch-icon.png   180px iOS home-screen icon
+assets/social-share.jpg       1200×630 preview when the link is shared
 ```
 
-## Viewing it
+## Platform and hosting
 
-Double-click `index.html`, or upload both `index.html` and the `assets` folder to your
-host (Netlify, Vercel, Hostinger, GitHub Pages, cPanel — anything that serves static files).
+- **Platform:** no website builder or framework. This is hand-written HTML5, CSS and
+  vanilla JavaScript in one file. GitHub reports the repository language as HTML.
+- **Repository:** `github.com/misty-san/misty-web` (public). The default branch is
+  `claude/responsive-editable-website-ldqzna`.
+- **Hosting:** none configured that can be verified. GitHub Pages is switched off for the
+  repository (`has_pages: false`), and there is no `netlify.toml`, `vercel.json`, `CNAME`
+  or deployment workflow. **The site is not deployed anywhere yet** — to publish, upload
+  `index.html` and `assets/` to any static host, or enable GitHub Pages on this branch.
+- **Form delivery:** not configured. See "The enquiry form" below.
+
+## The logo
+
+The supplied blue MS tile is the only brand mark on the site: header, footer, the small
+supporting mark in About, and the favicon set all use it. The source image was 1254×1254
+with transparent margins around a 1052×1014 tile. The web copy crops to exactly that tile
+(nothing clipped) and re-centres it on a square transparent canvas with ~3.5% clear space,
+so `object-fit: contain` renders it centred at any size with no stretching and no extra
+background box.
+
+Displayed sizes: **56px desktop**, **44px tablet**, **40px small phones**, 48px in the
+footer, 46px in About. The header slot is a fixed, non-shrinking wrapper, so navigation can
+never squash it, and the whole brand area links to the top of the page.
+
+To swap the logo later, replace `assets/logo-ms.png` with a square transparent PNG (320px
+or larger). For a wide wordmark instead of a square tile, widen `.brand__logo` in the CSS
+(`width`) — the image will letterbox rather than distort.
+
+## Colour palette
+
+Sampled from the logo and set as CSS variables at the top of the `<style>` block:
+
+| Variable | Value | Used for |
+| --- | --- | --- |
+| `--brand` | `#01B3FD` | hero accents, workflow connectors, icons, badges, colour blocks |
+| `--navy` | `#062B49` | headings, body text, text on bright blue, dark sections |
+| `--white` | `#FFFFFF` | main backgrounds and card surfaces |
+| `--ice` | `#F0FAFF` | supporting backgrounds and section transitions |
+| `--act` | `#006EAD` | buttons and links needing contrast on white |
+| `--act-dark` | `#005B91` | hover and active states |
+
+Rule of thumb kept throughout: **navy labels on bright `#01B3FD`**, **white labels on
+`#006EAD`**. Bright-blue buttons also carry a deeper-blue rim, because the bright fill on
+its own is only 2.4:1 against white and would be hard to perceive as a control.
 
 ## Editing the content — no code needed
 
-1. Open the site with `?edit=1` on the end of the address, for example
-   `index.html?edit=1` or `https://yoursite.com/?edit=1`.
-   An **Owner** toolbar appears at the bottom left. Visitors never see it.
-2. Click **Edit content**. Every editable piece of text gets a dashed outline.
-3. Click any text and type. Headlines, prices, package scopes, project titles,
-   case studies, FAQ answers, retainer terms, the footer — all of it.
-4. To change a picture, click **Replace image** on it and pick a file from your computer.
-   **Reset** puts the original placeholder back.
-5. Click **Save changes**. Your edits are stored in that browser.
-6. Click **Download edited HTML** to get an `index.html` with your text and images baked
-   in. Upload that file to your host to publish the changes.
-7. **Hide this toolbar** puts the site back to visitor view. **Reset all edits** restores
-   the original wording.
+1. Open the site with `?edit=1` on the end of the address (`index.html?edit=1`). An
+   **Owner** toolbar appears at the bottom left. Visitors never see it.
+2. Click **Edit content** — every editable text gets a dashed outline. Click and type.
+   Headlines, prices, service copy, project details, FAQs, contact text: all editable.
+3. **Replace image** on a project preview swaps in your own screenshot from your computer.
+4. **Save changes** stores your edits in that browser.
+5. **Download edited HTML** gives you an `index.html` with the changes baked in — upload
+   that (with the `assets` folder) to publish them.
+6. **Hide this toolbar** returns to visitor view; **Reset all edits** restores the original.
 
-> Edits saved in step 5 live in your browser only. Step 6 is what makes them permanent,
-> so always download and upload after an editing session.
+Edits from step 4 live in your browser only. Step 5 is what makes them permanent.
 
-## Adding a portfolio project
+## Adding or changing a project
 
-Each project is one `<article class="card">` block inside `<div class="cards">` in
-`index.html`. The quickest route:
+Featured projects are the three `<article class="project">` blocks inside
+`<div class="projects">`. The extra ones live in `.more__list` behind the "View all
+projects" toggle. Each entry's **See how it works** button carries `data-case="case-N"`,
+which must match a `<div id="case-N" class="case">` inside `<div hidden id="case-store">`.
 
-1. Copy an existing card block and paste it after the last one.
-2. Change `data-tools="Make.com,Zapier"` to the tools that project used — this is what the
-   filter buttons match, so spell them exactly: `Make.com`, `Zapier`, `n8n`, `Airtable`,
-   `GoHighLevel`.
-3. Set `data-status="draft"` while it is unfinished (drafts stay hidden from visitors;
-   the toolbar's **Show draft projects** reveals them for you). Change it to
-   `data-status="published"` and delete the `hidden` attribute when it is ready.
-4. Give the buttons and case study matching ids: the card's
-   `data-case="case-7"` must match a `<div id="case-7" class="case">` inside
-   `<div hidden id="case-store">`, and the image slot's `data-img="proj-7"` must match the
-   `data-target="proj-7"` on its Replace image button and the `data-for="proj-7"` on its
-   View full size button.
-5. Reload with `?edit=1` and fill in the wording and image through the toolbar.
+To move a project from the list into the featured three, copy an `article.project` block,
+change the `data-case`, `data-img` and `data-target` values to the same new id, and write
+the title, problem, tools, what it does and what the client receives.
 
-Each project supports: image, image description, title, tools, problem, my role, solution,
-outcome, and draft/published status.
+Previews are CSS illustrations labelled "Example build" and "screenshot to follow". Replace
+them with real screenshots as clients agree to share, and remove customer names, credentials
+and account identifiers first.
 
-## Changing prices, packages and retainer terms
+## Pricing
 
-All three rates, the package scopes, the negotiation message and the retainer wording are
-editable text — use the toolbar. In the file itself they are in the
-`<!-- PACKAGES -->` and `<!-- MONTHLY RETAINER -->` sections. Current confirmed rates:
-Basic **$10/hr**, Standard **$20/hr**, Premium **$35/hr**, retainer **custom quote**.
+Rates are USD per hour and appear with the currency and unit spelled out:
+**Basic $10/hour**, **Standard $20/hour**, **Premium $35/hour**. Ongoing support sits
+directly beside the tiers, priced per arrangement, with its own "Discuss ongoing support"
+action so project delivery and continuing support stay separate. All of this is editable
+text — use the toolbar, or edit the `<!-- PRICING + ONGOING SUPPORT -->` section.
 
-The package buttons are inquiry actions — they scroll to the form and preselect the
-package. They are not payment buttons.
+## The enquiry form
 
-## The inquiry form
+Required: name, email, and what they'd like to stop doing manually. Tools, interest,
+pricing preference, budget and timing are optional. One submit button: **Send my project
+details**.
 
-Out of the box the form has no delivery service, so **Draft My Project Email** opens a
-pre-filled message in the visitor's own email app addressed to mistyade03@gmail.com. The
-page says clearly that nothing has been sent until they press send there.
+**No delivery service is connected yet.** With no endpoint, submitting validates the form
+and then opens the details as a draft in the visitor's own email app addressed to
+mistyade03@gmail.com, and says plainly that nothing has been sent until they press send.
+It never shows a false success message.
 
-To switch on real delivery, sign up with a form service (Formspree, Web3Forms, Basin,
-or your own endpoint) and put its URL in the form tag:
+To switch on real delivery, sign up with a form service (Formspree, Web3Forms, Basin, or
+your own endpoint) and add its URL:
 
 ```html
 <form class="form" id="inquiry" novalidate data-endpoint="https://formspree.io/f/xxxxxxx">
 ```
 
-The form then posts JSON and shows loading, success and failure states, with success shown
-only after the service confirms it. Keep any private keys on the service's side, never in
-this file.
+The form then posts JSON and shows sending, success and failure states, with success shown
+only after the service confirms receipt. Keep any private keys on the service's side.
 
-## Replacing the logo
+## Checks completed
 
-The header shows an **MS** monogram until you add your own. Open with `?edit=1`, click
-**Edit content**, then **Replace image** on the logo square. A square logo keeps the
-64×64 rounded frame (48×48 on phones); a wide wordmark automatically gets a wider frame.
-The whole brand area links back to the top of the page.
+- **Layout:** 320, 375, 390, 768, 820, 1024, 1280, 1440 and 1920px — no horizontal
+  scrolling, no overflow, no overlap, no clipped text. Content maximum 1200px.
+- **Logo:** measured in the real header at desktop, tablet and phone — 56 / 44 / 40px,
+  aspect ratio preserved, contained not cropped, centred, sharp at 2x and 3x, no collision
+  with the menu.
+- **Navigation:** every header, mobile-menu and footer link resolves, and each anchor lands
+  with its heading clear of the sticky header (113–212px below it) with focus moved to the
+  section.
+- **Interactive:** all six project dialogs open, close on Escape and return their content;
+  the "View all projects" toggle, FAQ accordion (mouse and keyboard), pricing and service
+  buttons (which preselect the form) and the support button all work.
+- **Form:** validation, focus moved to the first invalid field, error messages, and the
+  email-draft fallback. Real delivery could **not** be tested — no endpoint is configured.
+- **Contrast:** every text pair checked against WCAG 2.2 — lowest is 5.08:1 (navy body copy
+  on the bright-blue block), all above the 4.5:1 minimum. Control borders are 3.27:1 on
+  white. One deliberate exception: the bright-blue border emphasising the Standard tier is
+  2.37:1; it is decorative, and the tier is also named by its text label.
+- **Motion:** reveal animations are gentle and one-shot; reduced-motion preference renders
+  everything static and fully visible. No continuous background animation.
+- **Assets and SEO:** one `<h1>`, ordered headings, alt text on meaningful images, lazy
+  loading below the fold, title and meta description set, favicon set generated, social
+  preview regenerated. Page weight is roughly 200KB in total.
+- **Console:** no JavaScript errors at any tested width.
 
-## Colors and fonts
+Core Web Vitals targets (LCP ≤2.5s, INP ≤200ms, CLS ≤0.1) should be measured on the real
+host with real visitors; a local file cannot predict field results.
 
-The palette lives at the top of the `<style>` block as CSS variables — change them once
-and the whole site follows:
+## Still needed
 
-| Variable | Value | Used for |
-| --- | --- | --- |
-| `--sky` | `#00BFFF` | signature shapes, highlights, connecting paths |
-| `--blue` | `#006CB8` | buttons and links on light backgrounds |
-| `--white` | `#FFFFFF` | main surfaces |
-| `--ice` | `#F3FAFF` | quiet section backgrounds |
-| `--navy` | `#0B2545` | main text and dark panels |
-| `--slate` | `#48657E` | supporting copy |
-
-Fonts are Manrope (body and interface) with a Cormorant Garamond italic accent on selected
-headline phrases, both from Google Fonts.
-
-## Accessibility and motion
-
-Keyboard navigation, visible focus, labelled fields, and headings follow a proper order.
-Text colors were checked against WCAG 2.2 contrast minimums (4.5:1 body, 3:1 large text
-and control boundaries), and the page reflows without horizontal scrolling down to 320px.
-A **Pause motion** button stops the ambient animation, and visitors whose system asks for
-reduced motion get a static version automatically.
-
-## Still needed before launch
-
-- [ ] **Real project screenshots.** Every gallery image is a clearly labelled preview
-      placeholder. Remove private customer data, credentials and account identifiers from
-      any screenshot before publishing it, and only publish work you are permitted to show.
-- [ ] **A portrait photo** for the About section, if you want one. Without it the section
-      shows a tasteful monogram composition.
-- [ ] **Your logo file.**
-- [ ] **Recheck the Upwork trust indicators** (Top Rated, 100% Job Success) before launch —
-      they were taken from your profile on 13 September 2026 and profiles change.
-- [ ] **Retainer pricing**, if you want a figure shown instead of "Custom quote".
-- [ ] **A form endpoint**, if you want inquiries delivered automatically instead of through
-      the email-draft fallback.
-- [ ] **Your live domain**, so the canonical URL and the social-share image path can be set
-      to the real address.
-- [ ] **Certifications**, only with exact credential names and verification links you can
-      confirm. None are published on the site yet.
-- [ ] **Testimonials**, only if you have readable, accurately attributed feedback you are
-      allowed to publish. None are published yet.
-
-## Testing notes
-
-The build was checked in Chromium at 320, 375, 390, 768, 820, 1024, 1440 and 1920px for
-overflow, layout and console errors, and the navigation, menu, filters, carousel, case
-studies, image viewer, accordion, package preselection, form validation, email draft,
-motion pause, reduced-motion mode and content editing were each exercised. Performance
-targets (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1) should be measured on your real host with
-real visitors — pre-launch testing on a local file cannot predict field results.
+- [ ] **Real project screenshots.** Every preview is a labelled illustration. Remove private
+      customer data before publishing any screenshot, and only publish work you may show.
+- [ ] **A photo of you**, or a short video of you explaining a workflow, for the About
+      section. None was supplied, so About uses a text-led layout with the small MS mark —
+      no stand-in person has been generated.
+- [ ] **A genuine client quote.** The proof band near the top currently uses your verified
+      Upwork indicators and a link to a worked example. A real, attributable quote would be
+      stronger — it is not added until you supply one.
+- [ ] **A form endpoint**, if you want enquiries delivered automatically.
+- [ ] **A live domain**, so the canonical URL and absolute social-image URL can be set.
+- [ ] **Recheck the Upwork indicators** before launch — "Top Rated" and "100% Job Success"
+      are dated 20 September 2026 on the page and profiles change.
+- [ ] **A hosting decision.** Nothing is deployed yet.
+- [ ] **Certifications or testimonials**, only with exact names and verifiable links. None
+      are published.
