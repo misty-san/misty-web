@@ -1,8 +1,16 @@
 # Misty S. — automation portfolio website
 
-A single-page, responsive marketing site. Everything is in **`index.html`** — markup,
-styles and scripts — plus an `assets/` folder for the logo, icons and sharing image.
-No build step, no framework, no dependencies to install.
+A single-page, responsive marketing site. No framework, no dependencies to install.
+
+**Two copies of the same site — pick the one that fits what you're doing:**
+
+| File | Use it for |
+| --- | --- |
+| **`misty-website-single-file.html`** | Opening on your own computer, emailing to someone, or putting on a USB stick. Every image is embedded, so the pictures always show. Just double-click it. |
+| **`index.html` + `assets/`** (also zipped as `misty-website.zip`) | Putting the site on a real host. Slightly faster for visitors because images are cached separately. Upload **both** the file and the folder. |
+
+`index.html` is the one to edit. After changing it, run `python3 build-standalone.py`
+to refresh the single-file copy.
 
 ```
 index.html                    the whole website
@@ -12,6 +20,8 @@ assets/favicon-32.png         32px PNG icon
 assets/icon-192.png           192px PNG icon (Android / PWA)
 assets/apple-touch-icon.png   180px iOS home-screen icon
 assets/social-share.jpg       1200×630 preview when the link is shared
+assets/misty-portrait.jpg     the About photo
+assets/logo-ms-96.png         small copy of the logo for the footer and About caption
 assets/work-autoresponder.png Make.com scenario screenshot (Gmail → AI → router → SMS/email)
 assets/work-intake.png        Make.com scenario screenshot (Tally → Airtable → Drive)
 assets/work-reports.png       Make.com scenario screenshot (Airtable → Drive → Sheets, redacted)
@@ -106,22 +116,33 @@ text — use the toolbar, or edit the `<!-- PRICING + ONGOING SUPPORT -->` secti
 
 Required: name, email, and what they'd like to stop doing manually. Tools, interest,
 pricing preference, budget and timing are optional. One submit button: **Send my project
-details**.
+details**. A hidden honeypot field catches most spam bots.
 
-**No delivery service is connected yet.** With no endpoint, submitting validates the form
-and then opens the details as a draft in the visitor's own email app addressed to
-mistyade03@gmail.com, and says plainly that nothing has been sent until they press send.
-It never shows a false success message.
-
-To switch on real delivery, sign up with a form service (Formspree, Web3Forms, Basin, or
-your own endpoint) and add its URL:
+Submissions are delivered by **FormSubmit** to **mistyade03@gmail.com**. The address is in
+one place — the form tag in `index.html`:
 
 ```html
-<form class="form" id="inquiry" novalidate data-endpoint="https://formspree.io/f/xxxxxxx">
+<form class="form" id="inquiry" novalidate data-endpoint="https://formsubmit.co/ajax/mistyade03@gmail.com">
 ```
 
-The form then posts JSON and shows sending, success and failure states, with success shown
-only after the service confirms receipt. Keep any private keys on the service's side.
+### One-time activation — do this before you rely on it
+
+FormSubmit will not deliver anything until the address is confirmed:
+
+1. Put the site somewhere you can open it (the single-file copy is fine).
+2. Fill in the form yourself and press **Send my project details**.
+3. FormSubmit emails **mistyade03@gmail.com** with a confirmation link. Click it.
+4. Send one more test submission. It should now arrive in your inbox.
+
+Until step 3 is done, the page shows the service's own "please activate" message and offers
+the visitor your email address instead — it never pretends the message was sent.
+
+What arrives: a table with the name, email, the workflow description, tools, interest,
+pricing preference and budget, subject line "New project enquiry from your website — <name>",
+with **reply-to set to the sender**, so hitting reply in Gmail answers the client directly.
+
+Prefer a different service later (Formspree, Web3Forms, your own endpoint)? Swap the URL in
+`data-endpoint`. The page expects JSON back and treats `success: true` as delivered.
 
 ## Checks completed
 
@@ -136,8 +157,11 @@ only after the service confirms receipt. Keep any private keys on the service's 
 - **Interactive:** all six project dialogs open, close on Escape and return their content;
   the "View all projects" toggle, FAQ accordion (mouse and keyboard), pricing and service
   buttons (which preselect the form) and the support button all work.
-- **Form:** validation, focus moved to the first invalid field, error messages, and the
-  email-draft fallback. Real delivery could **not** be tested — no endpoint is configured.
+- **Form:** validation, focus moved to the first invalid field, error messages, and all
+  three delivery outcomes (accepted, service rejects, network failure) checked against a
+  mocked endpoint — including the reply-to header and the honeypot being sent. **Actual
+  delivery to the inbox could not be tested from the build environment**, which blocks
+  outbound requests to form services; run the activation steps above to confirm it.
 - **Contrast:** every text pair checked against WCAG 2.2 — lowest is 5.08:1 (navy body copy
   on the bright-blue block), all above the 4.5:1 minimum. Control borders are 3.27:1 on
   white. One deliberate exception: the bright-blue border emphasising the Standard tier is
@@ -152,18 +176,20 @@ only after the service confirms receipt. Keep any private keys on the service's 
 Core Web Vitals targets (LCP ≤2.5s, INP ≤200ms, CLS ≤0.1) should be measured on the real
 host with real visitors; a local file cannot predict field results.
 
+## Client reviews on the page
+
+The four quotes in the **Client reviews** section are your Upwork reviews, quoted verbatim
+from your profile, each labelled with its contract and month. Upwork hides client names, so
+that is the attribution. The 60-minute consultation quote is truncated with an ellipsis
+exactly as Upwork truncates it. To add another, copy an `article.quote` block in the
+`<!-- TESTIMONIALS -->` section — only paste text that is publicly visible on your profile.
+
 ## Still needed
 
 - [ ] **Permission to show the client work.** The three screenshots are your own builds, and
       identifiers are blurred, but one scenario name still reads "HomeCOO". Confirm you may
       show that name, or blur it too.
-- [ ] **A photo of you**, or a short video of you explaining a workflow, for the About
-      section. None was supplied, so About uses a text-led layout with the small MS mark —
-      no stand-in person has been generated.
-- [ ] **A genuine client quote.** The proof band near the top currently uses your verified
-      Upwork indicators and a link to a worked example. A real, attributable quote would be
-      stronger — it is not added until you supply one.
-- [ ] **A form endpoint**, if you want enquiries delivered automatically.
+- [ ] **Activate FormSubmit** (steps above). Until then, enquiries are not delivered.
 - [ ] **A live domain**, so the canonical URL and absolute social-image URL can be set.
 - [ ] **Recheck the Upwork indicators** before launch — "Top Rated" and "100% Job Success"
       are dated 20 September 2026 on the page and profiles change.
