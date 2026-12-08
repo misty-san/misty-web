@@ -35,10 +35,10 @@ assets/work-reports.png       Make.com scenario screenshot (Airtable → Drive �
   vanilla JavaScript in one file. GitHub reports the repository language as HTML.
 - **Repository:** `github.com/misty-san/misty-web` (public). The default branch is
   `claude/responsive-editable-website-ldqzna`.
-- **Hosting:** none configured that can be verified. GitHub Pages is switched off for the
-  repository (`has_pages: false`), and there is no `netlify.toml`, `vercel.json`, `CNAME`
-  or deployment workflow. **The site is not deployed anywhere yet** — to publish, upload
-  `index.html` and `assets/` to any static host, or enable GitHub Pages on this branch.
+- **Hosting:** Netlify is configured (`netlify.toml` + `netlify-build.sh`, see "Putting it on Netlify"
+  below) but no site is connected yet, and GitHub Pages is switched off.
+  **The site is not live anywhere yet.** The quickest launch is Route 2: connect this
+  repository in Netlify and it publishes `index.html` and `assets/` together.
 - **Form delivery:** not configured. See "The enquiry form" below.
 
 ## The logo
