@@ -316,6 +316,17 @@ section[id]{ scroll-margin-top:calc(var(--header-h) + 16px); }
 .shot__note{ margin:0; padding:9px 14px 0; font-size:.76rem; color:var(--slate); }
 .case__shot{ margin:0 0 18px; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--ice); }
 .case__shot img{ width:100%; height:auto; display:block; }
+/* more portfolio pieces — rendered from the PORTFOLIO DATA block */
+.more-work{ margin-top:48px; }
+.more-work__head{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 18px; margin-bottom:18px; }
+.more-work__head h3{ margin:0; font-size:1.3rem; }
+.more-work__head p{ margin:0; font-size:.9rem; color:var(--slate); }
+.projects--more .shot{ aspect-ratio:4/3; }
+.project__tags{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px; padding:0; list-style:none; }
+.project__tags li{ margin:0; font-size:.72rem; font-weight:700; color:var(--navy); background:var(--ice);
+  border:1px solid var(--line); padding:4px 9px; border-radius:999px; }
+.more-work__more{ display:flex; justify-content:center; margin-top:24px; }
+.case__link{ font-weight:700; }
 .case__shot figcaption{ padding:9px 13px; font-size:.78rem; color:var(--slate); background:#fff; border-top:1px solid var(--line); }
 
 /* ======================================================================
@@ -894,6 +905,17 @@ body.editing .imgedit{ display:flex !important; }
       </article>
     </div>
 
+    <!-- More portfolio pieces. Do not write cards here: add items to the
+         PORTFOLIO DATA list further down and they appear here automatically. -->
+    <div class="more-work" id="more-work" hidden>
+      <div class="more-work__head">
+        <h3 data-edit="more.h">More from my portfolio</h3>
+        <p id="more-work-count"></p>
+      </div>
+      <div class="projects projects--more" id="portfolio-grid"></div>
+      <div class="more-work__more"><button class="btn btn--ghost" type="button" id="portfolio-more" hidden>Show all</button></div>
+    </div>
+
     <p class="fineprint reveal" data-edit="projects.note">These are my own builds, shown with client identifiers, document links and email addresses blurred. More are added as clients agree to share their screens — if you'd like to see something closer to your own process, <a href="#contact">ask me about it</a>.</p>
   </div>
 </section>
@@ -1382,6 +1404,125 @@ body.editing .imgedit{ display:flex !important; }
 </div>
 <input type="file" id="img-input" accept="image/*" hidden>
 
+<!-- =====================================================================
+     PORTFOLIO DATA — add new portfolio pieces here, newest at the top.
+     Copy one { ... } item, paste it above the first, and change the text.
+       title    card heading
+       label    small badge on the image (e.g. "Make.com scenario", "n8n workflow")
+       image    put the picture in assets/portfolio/ and write its path here
+       alt      the modules in the screenshot, in order
+       summary  the problem, one sentence (shown on the card)
+       details  what the build does (shown when "See how it works" is opened)
+       tools    list of tools, shown as tags
+       link     the Upwork portfolio link (optional)
+       added    year-month you added it (optional, for your own tracking)
+     Keep the commas between items. After saving, run build-standalone.py.
+     ===================================================================== -->
+<script type="application/json" id="portfolio-data">
+[
+  {
+    "title": "AI sentiment analysis for customer surveys",
+    "label": "Make.com scenario",
+    "image": "assets/portfolio/sentiment.jpg",
+    "alt": "Make.com scenario: Typeform, OpenAI, Tools, Airtable, then Slack.",
+    "summary": "Product satisfaction surveys came in faster than anyone could read them, so customer opinion was hard to track.",
+    "details": "Typeform captures each survey response, OpenAI reads the feedback and scores the sentiment, Airtable stores the result, and Slack posts a notification so the team sees how customers feel as it happens.",
+    "tools": [
+      "Make.com",
+      "Typeform",
+      "OpenAI",
+      "Airtable",
+      "Slack"
+    ],
+    "link": "https://www.upwork.com/freelancers/~0180930b5939a20a21?p=2119831157224493056",
+    "added": "2026-12"
+  },
+  {
+    "title": "HubSpot deals that write their own contracts",
+    "label": "Make.com scenario",
+    "image": "assets/portfolio/hubspot.jpg",
+    "alt": "Make.com scenario: HubSpot, Google Drive, Google Docs, aggregator, Gmail, then HubSpot update.",
+    "summary": "Contract paperwork was prepared by hand every time a deal reached the right stage.",
+    "details": "The scenario finds HubSpot deals that meet the agreed criteria, creates a Google Drive folder for each one, fills the contract documents from templates in Google Docs, emails the finished set through Gmail and updates the deal record in HubSpot.",
+    "tools": [
+      "Make.com",
+      "HubSpot",
+      "Google Drive",
+      "Google Docs",
+      "Gmail"
+    ],
+    "link": "https://www.upwork.com/freelancers/~0180930b5939a20a21?p=2119829356898762752",
+    "added": "2026-12"
+  },
+  {
+    "title": "TikTok videos turned into LinkedIn drafts",
+    "label": "Make.com scenario",
+    "image": "assets/portfolio/tiktok.jpg",
+    "alt": "Make.com scenario: Gmail, ChatGPT, JSON parse, HTTP requests, OpenAI transcription, ChatGPT, then Gmail.",
+    "summary": "A client wanted each TikTok video repurposed as a LinkedIn post without rewriting it by hand.",
+    "details": "Gmail watches for emails with LinkedIn in the subject, ChatGPT pulls out the TikTok link, HTTP requests fetch the video, OpenAI transcribes it, ChatGPT writes the LinkedIn draft, and the draft is emailed back ready to post.",
+    "tools": [
+      "Make.com",
+      "Gmail",
+      "OpenAI",
+      "HTTP"
+    ],
+    "link": "https://www.upwork.com/freelancers/~0180930b5939a20a21?p=2115479939197267968",
+    "added": "2026-11"
+  },
+  {
+    "title": "One brief, multilingual posts on every channel",
+    "label": "Make.com scenario",
+    "image": "assets/portfolio/multilingual.jpg",
+    "alt": "Make.com scenario: webhook, Claude, router, WordPress posts in three languages, Facebook and Mailchimp.",
+    "summary": "Every piece of content had to be written, translated and posted to each channel separately.",
+    "details": "A single emailed brief starts the run. Claude drafts the blog post, it is translated and published to WordPress in English, French and Japanese, and a Facebook post and Mailchimp campaign are prepared from the same content.",
+    "tools": [
+      "Make.com",
+      "Claude",
+      "WordPress",
+      "Facebook",
+      "Mailchimp"
+    ],
+    "link": "https://www.upwork.com/freelancers/~0180930b5939a20a21?p=2115477927314669568",
+    "added": "2026-11"
+  },
+  {
+    "title": "Audio files transcribed and emailed automatically",
+    "label": "Make.com scenario",
+    "image": "assets/portfolio/transcription.jpg",
+    "alt": "Make.com scenario: Google Drive, OpenAI Whisper, Google Docs, Gmail, with a CloudConvert branch.",
+    "summary": "Recordings dropped into Drive waited for someone to transcribe and share them.",
+    "details": "Google Drive watches for new audio, OpenAI Whisper transcribes it, a Google Doc is created with the transcript and emailed. CloudConvert converts any file in a format Whisper cannot read first.",
+    "tools": [
+      "Make.com",
+      "Google Drive",
+      "OpenAI Whisper",
+      "Google Docs",
+      "CloudConvert"
+    ],
+    "link": "https://www.upwork.com/freelancers/~0180930b5939a20a21?p=2115475075974963200",
+    "added": "2026-11"
+  },
+  {
+    "title": "Website research compared across three AI models",
+    "label": "Make.com scenario",
+    "image": "assets/portfolio/aicompare.jpg",
+    "alt": "Make.com scenario: Apify scrape, router, then OpenAI, DeepSeek and Claude.",
+    "summary": "Research meant copying the same web content into several AI tools to compare their answers.",
+    "details": "Apify scrapes the website, and a router sends the same content to OpenAI, DeepSeek and Claude so each gives its own answer from identical source material.",
+    "tools": [
+      "Make.com",
+      "Apify",
+      "OpenAI",
+      "DeepSeek",
+      "Claude"
+    ],
+    "link": "https://www.upwork.com/freelancers/~0180930b5939a20a21?p=2115099290132365312",
+    "added": "2026-11"
+  }
+]
+</script>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -1409,6 +1550,100 @@ body.editing .imgedit{ display:flex !important; }
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
+
+  /* ------------------------------------- portfolio pieces from the data list */
+  (function renderPortfolio(){
+    var src = $("#portfolio-data"), wrap = $("#more-work"), grid = $("#portfolio-grid");
+    if (!src || !wrap || !grid) return;
+    var items = [];
+    try { items = JSON.parse(src.textContent); } catch(err){ console.error("Portfolio data is not valid JSON:", err); return; }
+    if (!Array.isArray(items)) return;
+    items = items.filter(function(it){ return it && it.title; });
+    if (!items.length) return;
+    var store = $("#case-store"), SHOW = 6;
+    function el(tag, cls, text){
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    var ZOOM = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5M7 5v4M5 7h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> View full size';
+    items.forEach(function(it, i){
+      var key = "pf-" + (i + 1), tools = Array.isArray(it.tools) ? it.tools : [];
+      var card = el("article", "project reveal");
+      card.setAttribute("data-generated", "");
+      if (i >= SHOW) card.hidden = true;
+      if (it.image){
+        var media = el("div", "project__media");
+        if (it.label) media.appendChild(el("span", "project__label", it.label));
+        var shot = el("div", "shot");
+        shot.setAttribute("data-img", key);
+        shot.setAttribute("data-img-label", it.alt || it.title);
+        var img = el("img");
+        img.src = it.image; img.alt = it.alt || it.title;
+        img.loading = "lazy"; img.decoding = "async";
+        shot.appendChild(img);
+        media.appendChild(shot);
+        var z = el("button", "zoom js-zoom");
+        z.type = "button"; z.setAttribute("data-for", key); z.innerHTML = ZOOM;
+        media.appendChild(z);
+        card.appendChild(media);
+      }
+      var body = el("div", "project__body");
+      body.appendChild(el("h3", null, it.title));
+      if (it.summary) body.appendChild(el("p", null, it.summary));
+      if (tools.length){
+        var tags = el("ul", "project__tags");
+        tools.forEach(function(t){ tags.appendChild(el("li", null, t)); });
+        body.appendChild(tags);
+      }
+      var btn = el("button", "btn btn--bright btn--sm js-case", "See how it works");
+      btn.type = "button"; btn.setAttribute("data-case", "case-" + key);
+      body.appendChild(btn);
+      card.appendChild(body);
+      grid.appendChild(card);
+
+      /* the detail view, opened in the same dialog as the featured builds */
+      var cs = el("div", "case");
+      cs.id = "case-" + key; cs.setAttribute("data-generated", "");
+      cs.appendChild(el("h3", null, it.title));
+      if (it.image){
+        var fig = el("figure", "case__shot");
+        fig.setAttribute("data-shot", key);
+        if (it.label) fig.appendChild(el("figcaption", null, it.label));
+        cs.appendChild(fig);
+      }
+      var kv = el("ul", "case__kv");
+      function row(name, val){
+        if (!val) return null;
+        var li = el("li"); li.appendChild(el("b", null, name));
+        var s = el("span", null, val); li.appendChild(s); kv.appendChild(li); return s;
+      }
+      row("Problem", it.summary);
+      row("The build", it.details);
+      row("Tools", tools.join(" · "));
+      if (it.link && /^https?:\/\//.test(it.link)){
+        var s = row("See it", " ");
+        s.textContent = "";
+        var a = el("a", "case__link", "View this project on Upwork →");
+        a.href = it.link; a.target = "_blank"; a.rel = "noopener";
+        s.appendChild(a);
+      }
+      cs.appendChild(kv);
+      if (store) store.appendChild(cs);
+    });
+    var more = $("#portfolio-more"), count = $("#more-work-count");
+    if (count) count.textContent = items.length + (items.length === 1 ? " project" : " projects");
+    if (more && items.length > SHOW){
+      more.hidden = false;
+      more.textContent = "Show all " + items.length + " projects";
+      more.addEventListener("click", function(){
+        $$("[data-generated][hidden]", grid).forEach(function(c){ c.hidden = false; c.classList.add("is-in"); });
+        more.hidden = true;
+      });
+    }
+    wrap.hidden = false;
+  })();
 
   /* ------------------------------------------------------- sticky header */
   var header = $("#site-header");
@@ -1772,6 +2007,10 @@ body.editing .imgedit{ display:flex !important; }
     if (currentCase){ store.appendChild(currentCase); currentCase = null; }
     var clone = document.documentElement.cloneNode(true);
     var bar = clone.querySelector("#editbar");
+    /* cards built from the PORTFOLIO DATA list are rebuilt on load, so leave them out */
+    $$("[data-generated]", clone).forEach(function(el){ el.remove(); });
+    var mw = clone.querySelector("#more-work"); if (mw) mw.setAttribute("hidden", "");
+    var pm = clone.querySelector("#portfolio-more"); if (pm) pm.setAttribute("hidden", "");
     if (bar) bar.setAttribute("hidden", "");
     $$("[contenteditable]", clone).forEach(function(el){ el.removeAttribute("contenteditable"); });
     $$('section[tabindex="-1"], div[tabindex="-1"]', clone).forEach(function(el){ el.removeAttribute("tabindex"); });

@@ -33,7 +33,9 @@ html = re.sub(r'\n<link rel="preload"[^>]*>', "", html)
 html = re.sub(r'\n<link rel="apple-touch-icon"[^>]*>', "", html)
 html = re.sub(r'\n<link rel="icon"[^>]*sizes="192x192"[^>]*>', "", html)
 seen, inlined = {}, 0
-for rel in sorted(set(re.findall(r'(?:src|href)="(assets/[^"]+)"', html))):
+# images named in the PORTFOLIO DATA list ("image": "assets/...") are embedded too
+for rel in sorted(set(re.findall(r'(?:src|href)="(assets/[^"]+)"', html)) |
+                  set(re.findall(r'"image":\s*"(assets/[^"]+)"', html))):
     if rel.endswith(("social-share.jpg", "apple-touch-icon.png", "icon-192.png")):
         continue        # social preview and home-screen icons only matter on a real host
     uri = seen.get(rel) or data_uri(rel)
@@ -43,6 +45,7 @@ for rel in sorted(set(re.findall(r'(?:src|href)="(assets/[^"]+)"', html))):
     before = html
     # only rewrite what the browser actually fetches for display
     html = re.sub(r'((?:src|href)=)"' + re.escape(rel) + r'"', lambda m: m.group(1) + '"' + uri + '"', html)
+    html = re.sub(r'("image":\s*)"' + re.escape(rel) + r'"', lambda m: m.group(1) + '"' + uri + '"', html)
     if html != before:
         inlined += 1
         print(f"  embedded {rel}")

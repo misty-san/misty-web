@@ -163,9 +163,32 @@ Nothing else differs: same design, same content, same editing.
 
 Edits from step 4 live in your browser only. Step 5 is what makes them permanent.
 
+## Adding portfolio pieces (the daily routine)
+
+Below the three featured builds is a **More from my portfolio** grid. It is built from
+one list, so adding a piece never means copying HTML.
+
+1. Save the picture into `assets/portfolio/` (a JPG around 700px wide is plenty).
+2. Open `index.html`, search for `PORTFOLIO DATA`, and copy one `{ ... }` item.
+3. Paste it **above the first item** (newest first), keep the comma after it, and change:
+   `title`, `label`, `image` (e.g. `assets/portfolio/my-new-build.jpg`), `alt`,
+   `summary` (the problem, one sentence), `details` (what the build does), `tools`
+   (a list), `link` (the Upwork portfolio link) and `added` (year-month).
+4. Run `python3 build-standalone.py` so the single-file copy includes the new picture.
+
+Each item gets its own card, a "View full size" button and a "See how it works" dialog
+with a link back to Upwork. The first 6 show straight away; the rest sit behind a
+"Show all" button. If the list has a typo (a missing comma, say) the grid simply stays
+hidden and the browser console says "Portfolio data is not valid JSON".
+
+The six starting items are copied from the published Upwork portfolio, with the Upwork
+preview images, which show only the Make.com canvas and no client details. Upwork
+portfolio links use the form
+`https://www.upwork.com/freelancers/~0180930b5939a20a21?p=<project id>`.
+
 ## Adding or changing a project
 
-The three projects are `<article class="project">` blocks inside `<div class="projects">`.
+The three featured projects are hand-written `<article class="project">` blocks inside `<div class="projects">`.
 Each **See how it works** button carries `data-case="case-N"`, which must match a
 `<div id="case-N" class="case">` inside `<div hidden id="case-store">`.
 
